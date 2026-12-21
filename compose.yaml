@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: onco
+      POSTGRES_DB: onco
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a random password in .env}
+    volumes:
+      - research:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U onco"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8418:8418"
+    environment:
+      DATABASE_URL: postgresql+psycopg://onco:${POSTGRES_PASSWORD}@db/onco
+      HOSTS: ${HOSTS:-localhost,127.0.0.1}
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8418/api/v1/health')"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+volumes:
+  research:

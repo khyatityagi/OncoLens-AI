@@ -1,0 +1,22 @@
+name: sandbox-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r runtime.txt pytest httpx
+      - run: python -m pytest -q tests
+      - run: cd frontend && npm ci && npm run build
+      - run: |
+          python -m uvicorn backend.main:app --port 8418 &
+          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:8418/api/v1/health
+          cd frontend && npm test

@@ -1,0 +1,32 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "OncoLens AI research workspace",
+  "scripts": {
+    "test": "playwright test",
+    "build": "next build --webpack",
+    "dev": "next dev --webpack"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.187.0",
+    "geist": "^1.10.0",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}
