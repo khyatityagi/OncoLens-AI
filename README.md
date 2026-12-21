@@ -1,5 +1,9 @@
 # OncoLens AI
 
+**[Launch the live demo ↗](https://khyatityagi.github.io/OncoLens-AI/)**
+
+Run a public sample and download its report directly in your browser. Case history stays in the current tab for up to eight hours.
+
 **Maintainer** · [Khyati Tyagi](https://github.com/khyatityagi)  
 **Application** · Breast mass classification and model interpretation  
 **Release** · Research sandbox 1.0
